@@ -1,5 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
+    "NEXT_PUBLIC_MEDUSA_BACKEND_URL",
+    "NEXT_PUBLIC_DEFAULT_REGION",
+    "NEXT_PUBLIC_BASE_URL"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -9,16 +16,10 @@
       "cache": false,
       "persistent": true
     },
-    "start": {
-      "dependsOn": ["^build"]
-    },
     "lint": {
       "outputs": []
     },
     "test": {
-      "outputs": []
-    },
-    "seed": {
       "outputs": []
     }
   }
