@@ -35,13 +35,18 @@ const SortProducts = ({
   }
 
   return (
-    <FilterRadioGroup
-      title="Sort by"
-      items={sortOptions}
-      value={sortBy}
-      handleChange={handleChange}
-      data-testid={dataTestId}
-    />
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <span className="txt-small-semi text-ui-fg-muted">Sort by</span>
+      </div>
+      <FilterRadioGroup
+        title=""
+        items={sortOptions}
+        value={sortBy}
+        handleChange={handleChange}
+        data-testid={dataTestId}
+      />
+    </div>
   )
 }
 

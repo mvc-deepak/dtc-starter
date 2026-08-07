@@ -18,9 +18,9 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   }
 
   return (
-    <div>
-      <h2 className="text-base-semi">Order Summary</h2>
-      <div className="text-small-regular text-ui-fg-base my-2">
+    <div className="rounded-[24px] border border-gray-200 bg-[#f7f8fb] p-6">
+      <h2 className="text-large-semi mb-4">Order Summary</h2>
+      <div className="text-small-regular text-ui-fg-base">
         <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
           <span>Subtotal</span>
           <span>{getAmount(order.subtotal)}</span>

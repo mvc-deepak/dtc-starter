@@ -42,13 +42,20 @@ const AccountInfo = ({
   }, [isSuccess, close])
 
   return (
-    <div className="text-small-regular" data-testid={dataTestid}>
-      <div className="flex items-end justify-between">
-        <div className="flex flex-col">
-          <span className="uppercase text-ui-fg-base">{label}</span>
-          <div className="flex items-center flex-1 basis-0 justify-end gap-x-4">
+    <div
+      className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-6 text-small-regular"
+      data-testid={dataTestid}
+    >
+      <div className="flex flex-col gap-y-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span className="uppercase text-ui-fg-subtle text-xs tracking-[0.2em]">
+            {label}
+          </span>
+          <div className="mt-2 text-base-semi text-ui-fg-base">
             {typeof currentInfo === "string" ? (
-              <span className="font-semibold" data-testid="current-info">{currentInfo}</span>
+              <span className="font-semibold" data-testid="current-info">
+                {currentInfo}
+              </span>
             ) : (
               currentInfo
             )}
@@ -57,7 +64,7 @@ const AccountInfo = ({
         <div>
           <Button
             variant="secondary"
-            className="w-[100px] min-h-[25px] py-1"
+            className="w-[110px] min-h-[38px] py-2"
             onClick={handleToggle}
             type={state ? "reset" : "button"}
             data-testid="edit-button"
@@ -81,8 +88,8 @@ const AccountInfo = ({
           )}
           data-testid="success-message"
         >
-          <Badge className="p-2 my-4" color="green">
-            <span>{label} updated succesfully</span>
+          <Badge className="p-3 mt-5" color="green">
+            <span>{label} updated successfully</span>
           </Badge>
         </Disclosure.Panel>
       </Disclosure>
@@ -100,7 +107,7 @@ const AccountInfo = ({
           )}
           data-testid="error-message"
         >
-          <Badge className="p-2 my-4" color="red">
+          <Badge className="p-3 mt-5" color="red">
             <span>{errorMessage}</span>
           </Badge>
         </Disclosure.Panel>
@@ -117,7 +124,7 @@ const AccountInfo = ({
             }
           )}
         >
-          <div className="flex flex-col gap-y-2 py-4">
+          <div className="flex flex-col gap-y-4 py-4">
             <div>{children}</div>
             <div className="flex items-center justify-end mt-2">
               <Button

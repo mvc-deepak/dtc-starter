@@ -27,21 +27,33 @@ export default async function ProductRail({
   }
 
   return (
-    <div className="content-container py-12 small:py-24">
-      <div className="flex justify-between mb-8">
-        <Text className="txt-xlarge">{collection.title}</Text>
-        <InteractiveLink href={`/collections/${collection.handle}`}>
-          View all
-        </InteractiveLink>
+    <section className="content-container py-12 small:py-20">
+      <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm sm:p-10">
+        <div className="flex flex-col gap-4 small:flex-row small:items-center small:justify-between mb-8">
+          <div className="space-y-2">
+            <span className="text-xs uppercase tracking-[0.24em] text-ui-fg-subtle">
+              Featured collection
+            </span>
+            <h2 className="text-3xl font-semibold text-ui-fg-base">
+              {collection.title}
+            </h2>
+          </div>
+          <InteractiveLink href={`/collections/${collection.handle}`}>
+            View all
+          </InteractiveLink>
+        </div>
+        <div className="grid grid-cols-1 gap-6 small:grid-cols-2 medium:grid-cols-3">
+          {pricedProducts &&
+            pricedProducts.map((product) => (
+              <ProductPreview
+                key={product.id}
+                product={product}
+                region={region}
+                isFeatured
+              />
+            ))}
+        </div>
       </div>
-      <ul className="grid grid-cols-2 small:grid-cols-3 gap-x-6 gap-y-24 small:gap-y-36">
-        {pricedProducts &&
-          pricedProducts.map((product) => (
-            <li key={product.id}>
-              <ProductPreview product={product} region={region} isFeatured />
-            </li>
-          ))}
-      </ul>
-    </div>
+    </section>
   )
 }

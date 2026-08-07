@@ -14,16 +14,20 @@ const Login = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm w-full flex flex-col items-center"
+      className="max-w-md w-full rounded-[28px] border border-gray-200 bg-white p-10 shadow-sm"
       data-testid="login-page"
     >
-      <h1 className="text-large-semi uppercase mb-6">Welcome back</h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-8">
-        Sign in to access an enhanced shopping experience.
-      </p>
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl-semi uppercase tracking-[0.12em]">
+          Welcome back
+        </h1>
+        <p className="text-base-regular text-ui-fg-muted mt-3">
+          Sign in to continue to your account and complete checkout faster.
+        </p>
+      </div>
       {message?.state === "verification_required" && (
         <div
-          className="w-full mb-6 text-center text-base-regular text-ui-fg-base bg-ui-bg-subtle border border-ui-border-base rounded-rounded p-4"
+          className="w-full mb-6 rounded-[24px] bg-[#f7f8fb] border border-gray-200 p-4 text-center text-base-regular text-ui-fg-base"
           data-testid="login-verification-message"
         >
           We sent a verification link to <strong>{message.email}</strong>.
@@ -31,7 +35,7 @@ const Login = ({ setCurrentView }: Props) => {
         </div>
       )}
       <form className="w-full" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
+        <div className="flex flex-col w-full gap-y-4">
           <Input
             label="Email"
             name="email"
@@ -58,7 +62,7 @@ const Login = ({ setCurrentView }: Props) => {
           Sign in
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
+      <div className="mt-8 text-center text-ui-fg-base text-small-regular">
         Not a member?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
@@ -68,7 +72,7 @@ const Login = ({ setCurrentView }: Props) => {
           Join us
         </button>
         .
-      </span>
+      </div>
     </div>
   )
 }

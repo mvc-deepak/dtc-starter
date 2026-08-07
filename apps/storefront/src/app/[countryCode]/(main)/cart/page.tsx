@@ -17,5 +17,9 @@ export default async function Cart() {
 
   const customer = await retrieveCustomer()
 
-  return <CartTemplate cart={cart} customer={customer} />
+  return (
+    <div className="bg-[#f8f9fb] py-10">
+      <CartTemplate cart={cart} customer={customer} />
+    </div>
+  )
 }

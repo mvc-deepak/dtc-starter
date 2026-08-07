@@ -64,17 +64,21 @@ const RefinementList = ({
     })
 
   return (
-    <div className="flex flex-col gap-12 py-4 mb-8 small:px-0 pl-6 small:min-w-[250px] small:ml-[1.675rem]">
-      <SortProducts
-        sortBy={sortBy}
-        setQueryParams={setQueryParams}
-        data-testid={dataTestId}
-      />
-      {!hideOptionsPicker && (
-        <OptionsPicker
-          selectedValueIds={selectedOptionValueIds}
-          setOptionValueIds={setOptionValueIds}
+    <div className="flex flex-col gap-6 py-4 mb-8 small:px-0 pl-6 small:min-w-[280px] small:ml-[1.675rem]">
+      <div className="rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+        <SortProducts
+          sortBy={sortBy}
+          setQueryParams={setQueryParams}
+          data-testid={dataTestId}
         />
+      </div>
+      {!hideOptionsPicker && (
+        <div className="rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+          <OptionsPicker
+            selectedValueIds={selectedOptionValueIds}
+            setOptionValueIds={setOptionValueIds}
+          />
+        </div>
       )}
     </div>
   )

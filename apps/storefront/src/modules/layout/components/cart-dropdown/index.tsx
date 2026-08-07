@@ -99,15 +99,15 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+            className="hidden small:block absolute top-[calc(100%+1px)] right-0 w-[420px] rounded-[28px] border border-gray-200 bg-white shadow-xl text-ui-fg-base"
             data-testid="nav-cart-dropdown"
           >
-            <div className="p-4 flex items-center justify-center">
+            <div className="rounded-t-[28px] bg-[#f7f8fb] px-5 py-4">
               <h3 className="text-large-semi">Cart</h3>
             </div>
             {cartState && cartState.items?.length ? (
               <>
-                <div className="overflow-y-scroll max-h-[402px] px-4 grid grid-cols-1 gap-y-8 no-scrollbar p-px">
+                <div className="overflow-y-auto max-h-[402px] space-y-4 px-5 py-4 no-scrollbar">
                   {cartState.items
                     .sort((a, b) => {
                       return (a.created_at ?? "") > (b.created_at ?? "")
@@ -116,13 +116,13 @@ const CartDropdown = ({
                     })
                     .map((item) => (
                       <div
-                        className="grid grid-cols-[122px_1fr] gap-x-4"
+                        className="grid grid-cols-[88px_1fr] gap-4 rounded-[24px] border border-gray-200 bg-[#f7f8fb] p-4"
                         key={item.id}
                         data-testid="cart-item"
                       >
                         <LocalizedClientLink
                           href={`/products/${item.product_handle}`}
-                          className="w-24"
+                          className="block overflow-hidden rounded-[20px] bg-white"
                         >
                           <Thumbnail
                             thumbnail={item.thumbnail}
@@ -130,58 +130,51 @@ const CartDropdown = ({
                             size="square"
                           />
                         </LocalizedClientLink>
-                        <div className="flex flex-col justify-between flex-1">
-                          <div className="flex flex-col flex-1">
-                            <div className="flex items-start justify-between">
-                              <div className="flex flex-col overflow-ellipsis whitespace-nowrap mr-4 w-[180px]">
-                                <h3 className="text-base-regular overflow-hidden text-ellipsis">
-                                  <LocalizedClientLink
-                                    href={`/products/${item.product_handle}`}
-                                    data-testid="product-link"
-                                  >
-                                    {item.title}
-                                  </LocalizedClientLink>
-                                </h3>
-                                <LineItemOptions
-                                  variant={item.variant}
-                                  data-testid="cart-item-variant"
-                                  data-value={item.variant}
-                                />
-                                <span
-                                  data-testid="cart-item-quantity"
-                                  data-value={item.quantity}
-                                >
-                                  Quantity: {item.quantity}
-                                </span>
-                              </div>
-                              <div className="flex justify-end">
-                                <LineItemPrice
-                                  item={item}
-                                  style="tight"
-                                  currencyCode={cartState.currency_code}
-                                />
-                              </div>
-                            </div>
+                        <div className="flex flex-col justify-between">
+                          <div className="space-y-2">
+                            <LocalizedClientLink
+                              href={`/products/${item.product_handle}`}
+                              className="block text-base font-semibold text-ui-fg-base hover:text-ui-interactive"
+                              data-testid="product-link"
+                            >
+                              {item.title}
+                            </LocalizedClientLink>
+                            <LineItemOptions
+                              variant={item.variant}
+                              data-testid="cart-item-variant"
+                              data-value={item.variant}
+                            />
+                            <span
+                              data-testid="cart-item-quantity"
+                              data-value={item.quantity}
+                              className="text-sm text-ui-fg-muted"
+                            >
+                              Qty {item.quantity}
+                            </span>
                           </div>
-                          <DeleteButton
-                            id={item.id}
-                            className="mt-1"
-                            data-testid="cart-item-remove-button"
-                          >
-                            Remove
-                          </DeleteButton>
+                          <div className="flex items-center justify-between gap-4">
+                            <LineItemPrice
+                              item={item}
+                              style="tight"
+                              currencyCode={cartState.currency_code}
+                            />
+                            <DeleteButton
+                              id={item.id}
+                              className="text-sm font-semibold text-ui-fg-muted"
+                              data-testid="cart-item-remove-button"
+                            >
+                              Remove
+                            </DeleteButton>
+                          </div>
                         </div>
                       </div>
                     ))}
                 </div>
-                <div className="p-4 flex flex-col gap-y-4 text-small-regular">
-                  <div className="flex items-center justify-between">
-                    <span className="text-ui-fg-base font-semibold">
-                      Subtotal{" "}
-                      <span className="font-normal">(excl. taxes)</span>
-                    </span>
+                <div className="rounded-b-[28px] border-t border-gray-200 bg-white px-5 py-5">
+                  <div className="mb-4 flex items-center justify-between text-sm font-semibold text-ui-fg-base">
+                    <span>Subtotal</span>
                     <span
-                      className="text-large-semi"
+                      className="text-lg"
                       data-testid="cart-subtotal"
                       data-value={subtotal}
                     >
@@ -203,21 +196,16 @@ const CartDropdown = ({
                 </div>
               </>
             ) : (
-              <div>
-                <div className="flex py-16 flex-col gap-y-4 items-center justify-center">
-                  <div className="bg-gray-900 text-small-regular flex items-center justify-center w-6 h-6 rounded-full text-white">
-                    <span>0</span>
-                  </div>
-                  <span>Your shopping bag is empty.</span>
-                  <div>
-                    <LocalizedClientLink href="/store">
-                      <>
-                        <span className="sr-only">Go to all products page</span>
-                        <Button onClick={close}>Explore products</Button>
-                      </>
-                    </LocalizedClientLink>
-                  </div>
+              <div className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-10 text-center">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ui-interactive text-white">
+                  0
                 </div>
+                <p className="mb-4 text-sm text-ui-fg-base">Your shopping bag is empty.</p>
+                <LocalizedClientLink href="/store">
+                  <Button onClick={close} size="large">
+                    Explore products
+                  </Button>
+                </LocalizedClientLink>
               </div>
             )}
           </PopoverPanel>

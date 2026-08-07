@@ -148,7 +148,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           </Transition.Child>
 
           <div className="fixed bottom-0 inset-x-0">
-            <div className="flex min-h-full h-full items-center justify-center text-center">
+            <div className="flex min-h-full h-full items-end justify-center text-center">
               <Transition.Child
                 as={Fragment}
                 enter="ease-out duration-300"
@@ -159,24 +159,35 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 leaveTo="opacity-0"
               >
                 <Dialog.Panel
-                  className="w-full h-full transform overflow-hidden text-left flex flex-col gap-y-3"
+                  className="w-full max-w-[620px] transform overflow-hidden rounded-t-[32px] border border-gray-200 bg-white text-left shadow-2xl"
                   data-testid="mobile-actions-modal"
                 >
-                  <div className="w-full flex justify-end pr-6">
+                  <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                    <div className="text-left">
+                      <p className="txt-large-semi text-ui-fg-base">
+                        Select product options
+                      </p>
+                      <p className="text-sm text-ui-fg-muted">
+                        Customize your selection before adding to cart.
+                      </p>
+                    </div>
                     <button
                       onClick={close}
-                      className="bg-white w-12 h-12 rounded-full text-ui-fg-base flex justify-center items-center"
+                      className="bg-ui-bg-subtle w-10 h-10 rounded-full text-ui-fg-base flex justify-center items-center"
                       data-testid="close-modal-button"
                     >
                       <X />
                     </button>
                   </div>
-                  <div className="bg-white px-6 py-12">
+                  <div className="px-6 py-8">
                     {(product.variants?.length ?? 0) > 1 && (
                       <div className="flex flex-col gap-y-6">
                         {(product.options || []).map((option) => {
                           return (
-                            <div key={option.id}>
+                            <div
+                              key={option.id}
+                              className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-5"
+                            >
                               <OptionSelect
                                 option={option}
                                 current={options[option.id]}

@@ -8,144 +8,112 @@ import MedusaCTA from "@modules/layout/components/medusa-cta";
 export default async function Footer() {
   const { collections } = await listCollections({
     fields: "*products",
-  });
-  const productCategories = await listCategories();
+  })
+  const productCategories = await listCategories()
+  const topCategories =
+    productCategories?.filter((category) => !category.parent_category).slice(
+      0,
+      6
+    ) ?? []
 
   return (
-    <footer className="border-t border-ui-border-base w-full">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
-          <div>
+    <footer className="bg-[#eff3fb] w-full">
+      <div className="content-container py-16">
+        <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.9fr] gap-10">
+          <div className="rounded-[32px] border border-gray-200 bg-white p-10 shadow-sm">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
+              className="text-3xl font-semibold uppercase tracking-[0.18em] text-ui-fg-base hover:text-ui-interactive"
             >
               Medusa Store
             </LocalizedClientLink>
+            <p className="mt-4 max-w-2xl text-base text-ui-fg-muted">
+              A beautiful storefront built with Medusa and Next.js. Browse products,
+              manage orders, and create a premium shopping experience.
+            </p>
           </div>
-          <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
+
+          <div className="rounded-[32px] border border-gray-200 bg-white p-10 shadow-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 text-sm">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs uppercase tracking-[0.26em] text-ui-fg-muted">
                   Categories
                 </span>
-                <ul
-                  className="grid grid-cols-1 gap-2"
-                  data-testid="footer-categories"
-                >
-                  {productCategories?.slice(0, 6).map((c) => {
-                    if (c.parent_category) {
-                      return;
-                    }
-
-                    const children =
-                      c.category_children?.map((child) => ({
-                        name: child.name,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null;
-
-                    return (
-                      <li
-                        className="flex flex-col gap-2 text-ui-fg-subtle txt-small"
-                        key={c.id}
-                      >
-                        <LocalizedClientLink
-                          className={clx(
-                            "hover:text-ui-fg-base",
-                            children && "txt-small-plus"
-                          )}
-                          href={`/categories/${c.handle}`}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="grid grid-cols-1 ml-3 gap-2">
-                            {children &&
-                              children.map((child) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink
-                                    className="hover:text-ui-fg-base"
-                                    href={`/categories/${child.handle}`}
-                                    data-testid="category-link"
-                                  >
-                                    {child.name}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-            {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Collections
-                </span>
-                <ul
-                  className={clx(
-                    "grid grid-cols-1 gap-2 text-ui-fg-subtle txt-small",
-                    {
-                      "grid-cols-2": (collections?.length || 0) > 3,
-                    }
-                  )}
-                >
-                  {collections?.slice(0, 6).map((c) => (
-                    <li key={c.id}>
+                <ul className="grid gap-3" data-testid="footer-categories">
+                  {topCategories.map((category) => (
+                    <li key={category.id} className="text-ui-fg-subtle txt-small">
                       <LocalizedClientLink
                         className="hover:text-ui-fg-base"
-                        href={`/collections/${c.handle}`}
+                        href={`/categories/${category.handle}`}
+                        data-testid="category-link"
                       >
-                        {c.title}
+                        {category.name}
                       </LocalizedClientLink>
                     </li>
                   ))}
                 </ul>
               </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Medusa</span>
-              <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
-                <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Documentation
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/medusajs/dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Source code
-                  </a>
-                </li>
-              </ul>
+
+              <div className="flex flex-col gap-3">
+                <span className="text-xs uppercase tracking-[0.26em] text-ui-fg-muted">
+                  Collections
+                </span>
+                <ul className="grid gap-3 text-ui-fg-subtle text-sm">
+                  {collections?.slice(0, 6).map((collection) => (
+                    <li key={collection.id}>
+                      <LocalizedClientLink
+                        className="hover:text-ui-fg-base"
+                        href={`/collections/${collection.handle}`}
+                      >
+                        {collection.title}
+                      </LocalizedClientLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <span className="text-xs uppercase tracking-[0.26em] text-ui-fg-muted">
+                  Medusa
+                </span>
+                <ul className="grid gap-3 text-ui-fg-subtle text-sm">
+                  <li>
+                    <a
+                      href="https://github.com/medusajs"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-ui-fg-base"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://docs.medusajs.com"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-ui-fg-base"
+                    >
+                      Documentation
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/medusajs/dtc-starter"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-ui-fg-base"
+                    >
+                      Source code
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-        <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
+
+        <div className="mt-12 flex flex-col gap-y-4 xsmall:flex-row justify-between text-ui-fg-muted">
           <Text className="txt-compact-small">
             © {new Date().getFullYear()} Medusa Store. All rights reserved.
           </Text>
@@ -153,5 +121,5 @@ export default async function Footer() {
         </div>
       </div>
     </footer>
-  );
+  )
 }

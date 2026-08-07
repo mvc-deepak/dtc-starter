@@ -152,47 +152,43 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
-      <div className="flex flex-row items-center justify-between mb-6">
-        <Heading
-          level="h2"
-          className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
-            {
+    <div className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+          <Heading level="h2" className={clx("text-3xl-regular", {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && cart.shipping_methods?.length === 0,
-            }
-          )}
-        >
-          Delivery
-          {!isOpen && (cart.shipping_methods?.length ?? 0) > 0 && (
-            <CheckCircleSolid />
-          )}
-        </Heading>
+            })}
+          >
+            Delivery
+          </Heading>
+          <Text className="text-base-regular text-ui-fg-muted mt-2 max-w-2xl">
+            Choose a delivery method and continue to payment.
+          </Text>
+        </div>
+
         {!isOpen &&
           cart?.shipping_address &&
           cart?.billing_address &&
           cart?.email && (
-            <Text>
-              <button
-                onClick={handleEdit}
-                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
-                data-testid="edit-delivery-button"
-              >
-                Edit
-              </button>
-            </Text>
+            <button
+              onClick={handleEdit}
+              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover text-sm-semi"
+              data-testid="edit-delivery-button"
+            >
+              Edit details
+            </button>
           )}
       </div>
       {isOpen ? (
         <>
-          <div className="grid">
+          <div className="rounded-[24px] border border-gray-200 bg-white p-6 mb-6">
             <div className="flex flex-col">
               <span className="font-medium txt-medium text-ui-fg-base">
                 Shipping method
               </span>
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                How would you like you order delivered
+                How would you like your order delivered?
               </span>
             </div>
             <div data-testid="delivery-options-container">
@@ -214,10 +210,12 @@ const Shipping: React.FC<ShippingProps> = ({
                       value={PICKUP_OPTION_ON}
                       data-testid="delivery-option-radio"
                       className={clx(
-                        "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+                        "flex items-center justify-between gap-x-4 rounded-[24px] border border-gray-200 bg-white px-6 py-4 mb-3 transition-shadow hover:shadow-sm",
                         {
-                          "border-ui-border-interactive":
+                          "border-ui-border-interactive shadow-lg":
                             showPickupOptions === PICKUP_OPTION_ON,
+                          "opacity-60 cursor-not-allowed":
+                            !_pickupMethods?.length,
                         }
                       )}
                     >
@@ -229,9 +227,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           Pick up your order
                         </span>
                       </div>
-                      <span className="justify-self-end text-ui-fg-base">
-                        -
-                      </span>
+                      <span className="text-ui-fg-base">-</span>
                     </Radio>
                   </RadioGroup>
                 )}
@@ -256,11 +252,11 @@ const Shipping: React.FC<ShippingProps> = ({
                         data-testid="delivery-option-radio"
                         disabled={isDisabled}
                         className={clx(
-                          "flex items-center justify-between text-small-regular cursor-pointer py-4 border rounded-rounded px-8 mb-2 hover:shadow-borders-interactive-with-active",
+                          "flex items-center justify-between gap-x-4 rounded-[24px] border border-gray-200 bg-white px-6 py-4 mb-3 transition-shadow hover:shadow-sm",
                           {
-                            "border-ui-border-interactive":
+                            "border-ui-border-interactive shadow-lg":
                               option.id === shippingMethodId,
-                            "hover:shadow-brders-none cursor-not-allowed":
+                            "opacity-60 cursor-not-allowed":
                               isDisabled,
                           }
                         )}
@@ -269,11 +265,18 @@ const Shipping: React.FC<ShippingProps> = ({
                           <MedusaRadio
                             checked={option.id === shippingMethodId}
                           />
-                          <span className="text-base-regular">
-                            {option.name}
-                          </span>
+                          <div className="flex flex-col">
+                            <span className="text-base-regular">
+                              {option.name}
+                            </span>
+                            <span className="text-sm text-ui-fg-muted">
+                              {option.price_type === "calculated"
+                                ? "Calculated at checkout"
+                                : "Flat rate delivery"}
+                            </span>
+                          </div>
                         </div>
-                        <span className="justify-self-end text-ui-fg-base">
+                        <span className="text-ui-fg-base">
                           {option.price_type === "flat" ? (
                             convertToLocale({
                               amount: option.amount!,
@@ -299,7 +302,7 @@ const Shipping: React.FC<ShippingProps> = ({
           </div>
 
           {showPickupOptions === PICKUP_OPTION_ON && (
-            <div className="grid">
+            <div className="rounded-[24px] border border-gray-200 bg-white p-6 mb-6">
               <div className="flex flex-col">
                 <span className="font-medium txt-medium text-ui-fg-base">
                   Store

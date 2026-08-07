@@ -38,7 +38,11 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
           shippingOptions={shippingOptions}
         />
       )}
-      {props.children}
+      <main className="bg-[#f8f9fb]">
+        <div className="content-container py-10">
+          {props.children}
+        </div>
+      </main>
       <Footer />
     </>
   )

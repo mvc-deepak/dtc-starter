@@ -17,38 +17,40 @@ export default async function Nav() {
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b duration-200 bg-white border-ui-border-base">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
-            <div className="h-full">
-              <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
-            </div>
-          </div>
-
-          <div className="flex items-center h-full">
+      <header className="relative h-24 border-b border-gray-200 bg-white/90 backdrop-blur-xl shadow-sm">
+        <nav className="content-container flex h-full items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
+              className="text-2xl font-semibold tracking-[0.16em] uppercase text-ui-fg-base hover:text-ui-interactive"
               data-testid="nav-store-link"
             >
               Medusa Store
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <div className="hidden small:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="hover:text-ui-fg-base"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                Account
-              </LocalizedClientLink>
-            </div>
+          <div className="hidden small:flex items-center gap-3">
+            <LocalizedClientLink
+              className="rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-ui-fg-muted transition hover:bg-ui-interactive/10 hover:text-ui-interactive"
+              href="/store"
+            >
+              Store
+            </LocalizedClientLink>
+            <LocalizedClientLink
+              className="rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-ui-fg-muted transition hover:bg-ui-interactive/10 hover:text-ui-interactive"
+              href="/account"
+              data-testid="nav-account-link"
+            >
+              Account
+            </LocalizedClientLink>
+          </div>
+
+          <div className="flex items-center gap-4 justify-end">
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
+                  className="inline-flex items-center gap-2 rounded-full bg-ui-interactive px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-ui-interactive-hover"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >

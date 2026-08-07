@@ -20,11 +20,31 @@ export default async function Checkout() {
   const customer = await retrieveCustomer()
 
   return (
-    <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
-      <PaymentWrapper cart={cart}>
-        <CheckoutForm cart={cart} customer={customer} />
-      </PaymentWrapper>
-      <CheckoutSummary cart={cart} />
+    <div className="bg-[#eef4ff] min-h-screen py-16">
+      <div className="content-container grid grid-cols-1 gap-y-8 lg:grid-cols-[1.45fr_0.95fr] xl:gap-x-10">
+        <div className="space-y-8">
+          <div className="rounded-[36px] border border-gray-200 bg-white p-10 shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+            <div className="space-y-4 pb-6 border-b border-gray-200">
+              <p className="text-xs uppercase tracking-[0.24em] text-ui-fg-muted">
+                Secure checkout
+              </p>
+              <h1 className="text-4xl font-semibold text-ui-fg-base">Complete your order</h1>
+              <p className="max-w-2xl text-base leading-7 text-ui-fg-muted">
+                Review your shipping, payment, and delivery options in one smooth flow.
+              </p>
+            </div>
+            <div className="mt-10">
+              <PaymentWrapper cart={cart}>
+                <CheckoutForm cart={cart} customer={customer} />
+              </PaymentWrapper>
+            </div>
+          </div>
+        </div>
+
+        <div className="sticky top-6">
+          <CheckoutSummary cart={cart} />
+        </div>
+      </div>
     </div>
   )
 }

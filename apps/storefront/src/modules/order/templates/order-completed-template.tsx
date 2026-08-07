@@ -22,29 +22,35 @@ export default async function OrderCompletedTemplate({
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
 
   return (
-    <div className="py-6 min-h-[calc(100vh-64px)]">
+    <div className="py-6 min-h-[calc(100vh-64px)] bg-[#f8f9fb]">
       <div className="content-container flex flex-col justify-center items-center gap-y-10 max-w-4xl h-full w-full">
         {isOnboarding && <OnboardingCta orderId={order.id} />}
-        <div
-          className="flex flex-col gap-4 max-w-4xl h-full bg-white w-full py-10"
-          data-testid="order-complete-container"
-        >
-          <Heading
-            level="h1"
-            className="flex flex-col gap-y-3 text-ui-fg-base text-3xl mb-4"
+        <div className="w-full rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+          <div
+            className="flex flex-col gap-8 w-full"
+            data-testid="order-complete-container"
           >
-            <span>Thank you!</span>
-            <span>Your order was placed successfully.</span>
-          </Heading>
-          <OrderDetails order={order} />
-          <Heading level="h2" className="flex flex-row text-3xl-regular">
-            Summary
-          </Heading>
-          <Items order={order} />
-          <CartTotals totals={order} />
-          <ShippingDetails order={order} />
-          <PaymentDetails order={order} />
-          <Help />
+            <Heading
+              level="h1"
+              className="flex flex-col gap-y-3 text-ui-fg-base text-3xl"
+            >
+              <span>Thank you!</span>
+              <span>Your order was placed successfully.</span>
+            </Heading>
+            <div className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-6">
+              <OrderDetails order={order} />
+            </div>
+            <div className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-6 space-y-6">
+              <Heading level="h2" className="flex flex-row text-3xl-regular">
+                Summary
+              </Heading>
+              <Items order={order} />
+              <CartTotals totals={order} />
+              <ShippingDetails order={order} />
+              <PaymentDetails order={order} />
+            </div>
+            <Help />
+          </div>
         </div>
       </div>
     </div>

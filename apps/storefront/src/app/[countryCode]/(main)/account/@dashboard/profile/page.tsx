@@ -22,16 +22,23 @@ export default async function Profile() {
   }
 
   return (
-    <div className="w-full" data-testid="profile-page-wrapper">
-      <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Profile</h1>
-        <p className="text-base-regular">
-          View and update your profile information, including your name, email,
-          and phone number. You can also update your billing address, or change
-          your password.
-        </p>
+    <div className="space-y-8" data-testid="profile-page-wrapper">
+      <div className="rounded-[32px] border border-gray-200 bg-[#f8f9fb] p-8 shadow-sm">
+        <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h1 className="text-3xl-semi">Profile</h1>
+            <p className="text-base-regular text-ui-fg-base mt-2">
+              View and update your profile information, including your name,
+              email, and phone number. You can also update your billing address.
+            </p>
+          </div>
+          <div className="rounded-[24px] bg-white border border-gray-200 p-4 text-sm font-semibold text-ui-fg-base shadow-sm">
+            Keep your account information current for a faster checkout experience.
+          </div>
+        </div>
       </div>
-      <div className="flex flex-col gap-y-8 w-full">
+
+      <div className="space-y-8 rounded-[32px] border border-gray-200 bg-white p-6 shadow-sm">
         <ProfileName customer={customer} />
         <Divider />
         <ProfileEmail customer={customer} />

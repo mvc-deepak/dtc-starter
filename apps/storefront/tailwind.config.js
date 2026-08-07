@@ -33,14 +33,31 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+        ui: {
+          bg: "#EFF1F5",
+          surface: "#FFFFFF",
+          surfaceSoft: "#F6F8FB",
+          surfaceStrong: "#E9EDF3",
+          border: "#D8E0EA",
+          fg: "#111827",
+          muted: "#6B7280",
+          subtle: "#4B5563",
+          interactive: "#1D4ED8",
+          "interactive-hover": "#1E40AF",
+        },
       },
       borderRadius: {
         none: "0px",
-        soft: "2px",
-        base: "4px",
-        rounded: "8px",
-        large: "16px",
+        soft: "6px",
+        base: "8px",
+        rounded: "12px",
+        large: "20px",
+        xlarge: "28px",
         circle: "9999px",
+      },
+      boxShadow: {
+        sm: "0 4px 18px rgba(15, 23, 42, 0.08)",
+        base: "0 10px 30px rgba(15, 23, 42, 0.08)",
       },
       maxWidth: {
         "8xl": "100rem",
@@ -56,6 +73,7 @@ module.exports = {
       },
       fontSize: {
         "3xl": "2rem",
+        "4xl": ["2.375rem", { lineHeight: "3rem" }],
       },
       fontFamily: {
         sans: [

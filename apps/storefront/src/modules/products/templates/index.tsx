@@ -32,29 +32,42 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
+        className="content-container py-12"
         data-testid="product-container"
       >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
-          <ProductInfo product={product} />
-          <ProductTabs product={product} />
-        </div>
-        <div className="block w-full relative">
-          <ImageGallery images={images} />
-        </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
-          <ProductOnboardingCta />
-          <Suspense
-            fallback={
-              <ProductActions
-                disabled={true}
-                product={product}
-                region={region}
-              />
-            }
-          >
-            <ProductActionsWrapper id={product.id} region={region} />
-          </Suspense>
+        <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_0.95fr] gap-10">
+          <div className="space-y-8">
+            <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+              <ImageGallery images={images} />
+            </div>
+            <div className="grid gap-8">
+              <div className="rounded-[32px] border border-gray-200 bg-white p-6 shadow-sm">
+                <Suspense
+                  fallback={
+                    <ProductActions
+                      disabled={true}
+                      product={product}
+                      region={region}
+                    />
+                  }
+                >
+                  <ProductActionsWrapper id={product.id} region={region} />
+                </Suspense>
+              </div>
+              <div className="rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+                <ProductOnboardingCta />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+              <ProductInfo product={product} />
+            </div>
+            <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+              <ProductTabs product={product} />
+            </div>
+          </div>
         </div>
       </div>
       <div

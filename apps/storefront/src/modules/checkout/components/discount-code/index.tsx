@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge, Heading, Input, Label, Text } from "@modules/common/components/ui"
+import { Badge, Button, Heading, Input, Text } from "@modules/common/components/ui"
 import React from "react"
 
 import { applyPromotions } from "@lib/data/cart"
@@ -8,7 +8,6 @@ import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import Trash from "@modules/common/icons/trash"
 import ErrorMessage from "../error-message"
-import { SubmitButton } from "../submit-button"
 
 type DiscountCodeProps = {
   cart: HttpTypes.StoreCart
@@ -19,6 +18,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
   const [errorMessage, setErrorMessage] = React.useState("")
 
   const { promotions = [] } = cart
+
   const removePromotionCode = async (code: string) => {
     const validPromotions = promotions.filter(
       (promotion) => promotion.code !== code
@@ -36,7 +36,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     if (!code) {
       return
     }
-    const input = document.getElementById("promotion-input") as HTMLInputElement
+
     const codes = promotions
       .filter((p) => p.code !== undefined)
       .map((p) => p.code!)
@@ -47,124 +47,118 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     } catch (e) {
       setErrorMessage(e instanceof Error ? e.message : String(e))
     }
-
-    if (input) {
-      input.value = ""
-    }
   }
 
   return (
-    <div className="w-full bg-white flex flex-col">
-      <div className="txt-medium">
-        <form action={(a) => addPromotionCode(a)} className="w-full mb-5">
-          <Label className="flex gap-x-1 my-2 items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              type="button"
-              className="txt-medium text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
-              data-testid="add-discount-button"
-            >
-              Add Promotion Code(s)
-            </button>
+    <div className="rounded-[28px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm w-full">
+      <div className="bg-white rounded-[24px] p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-4">
+          <div>
+            <Heading level="h3" className="text-lg-semi">
+              Promotion codes
+            </Heading>
+            <Text className="text-ui-fg-muted mt-2">
+              Apply discount codes to save instantly on your order.
+            </Text>
+          </div>
+          <Button
+            type="button"
+            variant="transparent"
+            className="text-ui-fg-interactive"
+            onClick={() => setIsOpen(!isOpen)}
+            data-testid="add-discount-button"
+          >
+            {isOpen ? "Hide code entry" : "Add code"}
+          </Button>
+        </div>
 
-            {/* <Tooltip content="You can add multiple promotion codes">
-              <InformationCircleSolid color="var(--fg-muted)" />
-            </Tooltip> */}
-          </Label>
-
-          {isOpen && (
-            <>
-              <div className="flex w-full gap-x-2">
-                <Input
-                  className="size-full"
-                  id="promotion-input"
-                  name="code"
-                  type="text"
-                  autoFocus={false}
-                  data-testid="discount-input"
-                />
-                <SubmitButton
-                  variant="secondary"
-                  data-testid="discount-apply-button"
-                >
-                  Apply
-                </SubmitButton>
-              </div>
-
-              <ErrorMessage
-                error={errorMessage}
-                data-testid="discount-error-message"
+        {isOpen && (
+          <form
+            onSubmit={async (event) => {
+              event.preventDefault()
+              const formData = new FormData(event.currentTarget)
+              await addPromotionCode(formData)
+            }}
+            className="grid gap-4 mb-4"
+          >
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Input
+                className="w-full"
+                id="promotion-input"
+                name="code"
+                type="text"
+                placeholder="Enter promo code"
+                data-testid="discount-input"
               />
-            </>
-          )}
-        </form>
+              <Button
+                size="large"
+                type="submit"
+                data-testid="discount-apply-button"
+              >
+                Apply
+              </Button>
+            </div>
+
+            <ErrorMessage
+              error={errorMessage}
+              data-testid="discount-error-message"
+            />
+          </form>
+        )}
 
         {promotions.length > 0 && (
-          <div className="w-full flex items-center">
-            <div className="flex flex-col w-full">
-              <Heading className="txt-medium mb-2">
-                Promotion(s) applied:
-              </Heading>
-
-              {promotions.map((promotion) => {
-                return (
-                  <div
-                    key={promotion.id}
-                    className="flex items-center justify-between w-full max-w-full mb-2"
-                    data-testid="discount-row"
-                  >
-                    <Text className="flex gap-x-1 items-baseline txt-small-plus w-4/5 pr-1">
-                      <span className="truncate" data-testid="discount-code">
-                        <Badge
-                          color={promotion.is_automatic ? "green" : "grey"}
-                        >
-                          {promotion.code}
-                        </Badge>{" "}
-                        (
-                        {promotion.application_method?.value !== undefined &&
-                          promotion.application_method.currency_code !==
-                            undefined && (
-                            <>
-                              {promotion.application_method.type ===
-                              "percentage"
-                                ? `${promotion.application_method.value}%`
-                                : convertToLocale({
-                                    amount: +promotion.application_method.value,
-                                    currency_code:
-                                      promotion.application_method
-                                        .currency_code,
-                                  })}
-                            </>
-                          )}
-                        )
-                        {/* {promotion.is_automatic && (
-                          <Tooltip content="This promotion is automatically applied">
-                            <InformationCircleSolid className="inline text-zinc-400" />
-                          </Tooltip>
-                        )} */}
-                      </span>
-                    </Text>
-                    {!promotion.is_automatic && (
-                      <button
-                        className="flex items-center"
-                        onClick={() => {
-                          if (!promotion.code) {
-                            return
-                          }
-
-                          removePromotionCode(promotion.code)
-                        }}
-                        data-testid="remove-discount-button"
-                      >
-                        <Trash size={14} />
-                        <span className="sr-only">
-                          Remove discount code from order
-                        </span>
-                      </button>
-                    )}
+          <div className="space-y-3">
+            <Heading className="text-base-semi" level="h3">
+              Applied promotions
+            </Heading>
+            <div className="space-y-3">
+              {promotions.map((promotion) => (
+                <div
+                  key={promotion.id}
+                  className="flex items-center justify-between gap-4 rounded-[20px] border border-gray-200 bg-[#f7f8fb] p-4"
+                  data-testid="discount-row"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Badge
+                      color={promotion.is_automatic ? "green" : "grey"}
+                      className="truncate"
+                    >
+                      {promotion.code}
+                    </Badge>
+                    <span className="truncate text-sm text-ui-fg-base">
+                      {promotion.application_method?.value !== undefined &&
+                        promotion.application_method.currency_code !== undefined &&
+                        (promotion.application_method.type === "percentage"
+                          ? `${promotion.application_method.value}% off`
+                          : convertToLocale({
+                              amount: +promotion.application_method.value,
+                              currency_code:
+                                promotion.application_method.currency_code,
+                            }))}
+                    </span>
                   </div>
-                )
-              })}
+
+                  {!promotion.is_automatic && (
+                    <button
+                      className="flex items-center text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+                      onClick={() => {
+                        if (!promotion.code) {
+                          return
+                        }
+
+                        removePromotionCode(promotion.code)
+                      }}
+                      data-testid="remove-discount-button"
+                      type="button"
+                    >
+                      <Trash size={14} />
+                      <span className="sr-only">
+                        Remove discount code from order
+                      </span>
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -174,3 +168,4 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 }
 
 export default DiscountCode
+

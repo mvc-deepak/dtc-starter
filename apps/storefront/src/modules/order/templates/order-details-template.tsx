@@ -18,9 +18,9 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
   order,
 }) => {
   return (
-    <div className="flex flex-col justify-center gap-y-4">
-      <div className="flex gap-2 justify-between items-center">
-        <h1 className="text-2xl-semi">Order details</h1>
+    <div className="space-y-8">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-3xl-semi">Order details</h1>
         <LocalizedClientLink
           href="/account/orders"
           className="flex gap-2 items-center text-ui-fg-subtle hover:text-ui-fg-base"
@@ -29,15 +29,24 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
           <XMark /> Back to overview
         </LocalizedClientLink>
       </div>
-      <div
-        className="flex flex-col gap-4 h-full bg-white w-full"
-        data-testid="order-details-container"
-      >
-        <OrderDetails order={order} showStatus />
-        <Items order={order} />
-        <ShippingDetails order={order} />
-        <OrderSummary order={order} />
-        <Help />
+      <div className="rounded-[32px] border border-gray-200 bg-[#f8f9fb] p-8 shadow-sm">
+        <div className="space-y-6">
+          <div className="rounded-[28px] border border-gray-200 bg-white p-6 shadow-sm">
+            <OrderDetails order={order} showStatus />
+          </div>
+          <div className="rounded-[28px] border border-gray-200 bg-white p-6 shadow-sm">
+            <Items order={order} />
+          </div>
+          <div className="rounded-[28px] border border-gray-200 bg-white p-6 shadow-sm">
+            <ShippingDetails order={order} />
+          </div>
+          <div className="rounded-[28px] border border-gray-200 bg-white p-6 shadow-sm">
+            <OrderSummary order={order} />
+          </div>
+          <div className="rounded-[28px] border border-gray-200 bg-white p-6 shadow-sm">
+            <Help />
+          </div>
+        </div>
       </div>
     </div>
   )

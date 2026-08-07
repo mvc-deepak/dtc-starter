@@ -24,27 +24,36 @@ export default function CollectionTemplate({
   const sort = sortBy || "created_at"
 
   return (
-    <div className="flex flex-col small:flex-row small:items-start py-6 content-container">
-      <RefinementList sortBy={sort} hideOptionsPicker />
-      <div className="w-full">
-        <div className="mb-8 text-2xl-semi">
-          <h1>{collection.title}</h1>
+    <div className="content-container py-10">
+      <div className="grid grid-cols-1 small:grid-cols-[280px_1fr] gap-6">
+        <div className="hidden small:block">
+          <div className="rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+            <RefinementList sortBy={sort} hideOptionsPicker />
+          </div>
         </div>
-        <Suspense
-          fallback={
-            <SkeletonProductGrid
-              numberOfProducts={collection.products?.length}
-            />
-          }
-        >
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            collectionId={collection.id}
-            countryCode={countryCode}
-            optionValueIds={optionValueIds}
-          />
-        </Suspense>
+
+        <div className="space-y-6">
+          <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+            <div className="mb-6 text-2xl-semi">
+              <h1>{collection.title}</h1>
+            </div>
+            <Suspense
+              fallback={
+                <SkeletonProductGrid
+                  numberOfProducts={collection.products?.length}
+                />
+              }
+            >
+              <PaginatedProducts
+                sortBy={sort}
+                page={pageNumber}
+                collectionId={collection.id}
+                countryCode={countryCode}
+                optionValueIds={optionValueIds}
+              />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   )

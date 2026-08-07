@@ -108,7 +108,9 @@ export function Pagination({
   // Render the component
   return (
     <div className="flex justify-center w-full mt-12">
-      <div className="flex gap-3 items-end" data-testid={dataTestid}>{renderPageButtons()}</div>
+      <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-[32px] border border-gray-200 bg-white px-4 py-3 shadow-sm" data-testid={dataTestid}>
+        {renderPageButtons()}
+      </div>
     </div>
   )
 }

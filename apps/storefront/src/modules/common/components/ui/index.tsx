@@ -23,7 +23,11 @@ type TextProps = HTMLAttributes<HTMLParagraphElement> & {
 export const Text = forwardRef<HTMLParagraphElement, TextProps>(
   ({ className, as: Component = "p", children, ...props }, ref) => {
     return (
-      <Component ref={ref} className={clsx("text-base", className)} {...props}>
+      <Component
+        ref={ref}
+        className={clsx("text-base leading-7 text-ui-fg-base", className)}
+        {...props}
+      >
         {children}
       </Component>
     )
@@ -42,10 +46,10 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       <Component
         ref={ref}
         className={clsx(
-          "font-semibold",
-          Component === "h1" && "text-3xl",
-          Component === "h2" && "text-2xl",
-          Component === "h3" && "text-xl",
+          "font-semibold tracking-[-0.01em]",
+          Component === "h1" && "text-4xl md:text-5xl",
+          Component === "h2" && "text-3xl md:text-4xl",
+          Component === "h3" && "text-2xl",
           className
         )}
         {...props}
@@ -82,14 +86,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={clsx(
-          "inline-flex gap-2 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-          variant === "primary" && "bg-black text-white hover:bg-gray-800",
+          "inline-flex gap-2 items-center justify-center rounded-2xl font-semibold transition duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ui-interactive disabled:pointer-events-none disabled:opacity-50",
+          variant === "primary" &&
+            "bg-ui-interactive text-white shadow-[0_16px_40px_rgba(37,99,235,0.18)] hover:bg-ui-interactive-hover",
           variant === "secondary" &&
-            "bg-white text-black border border-gray-200 hover:bg-gray-50",
-          variant === "transparent" && "bg-transparent hover:bg-gray-100",
-          size === "small" && "h-8 px-3 text-sm",
-          size === "medium" && "h-10 px-4",
-          size === "large" && "h-12 px-6 text-lg",
+            "bg-white text-ui-fg-base border border-ui-border-base shadow-sm hover:border-ui-interactive hover:text-ui-interactive",
+          variant === "transparent" &&
+            "bg-transparent text-ui-fg-base hover:bg-ui-bg-soft",
+          size === "small" && "h-9 px-4 text-sm",
+          size === "medium" && "h-11 px-5 text-base",
+          size === "large" && "h-12 px-6 text-base",
           className
         )}
         {...props}
@@ -109,7 +115,7 @@ export const Container = forwardRef<HTMLDivElement, ContainerProps>(
     return (
       <div
         ref={ref}
-        className={clsx("bg-white rounded-lg p-4", className)}
+        className={clsx("bg-white rounded-[32px] p-6 shadow-sm", className)}
         {...props}
       >
         {children}
@@ -157,7 +163,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(
       <span
         ref={ref}
         className={clsx(
-          "inline-flex items-center justify-center rounded-full bg-gray-100 p-1",
+          "inline-flex items-center justify-center rounded-full bg-ui-interactive/10 p-1 text-ui-interactive",
           className
         )}
         {...props}
@@ -178,7 +184,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       <button
         ref={ref}
         className={clsx(
-          "inline-flex items-center justify-center rounded-md p-2 hover:bg-gray-100 transition-colors focus-visible:outline-none focus-visible:ring-2",
+          "inline-flex items-center justify-center rounded-2xl bg-ui-bg-subtle p-2 transition hover:bg-ui-bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-interactive/20",
           className
         )}
         {...props}
@@ -198,7 +204,10 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(
     return (
       <label
         ref={ref}
-        className={clsx("text-sm font-medium", className)}
+        className={clsx(
+          "text-sm font-semibold uppercase tracking-[0.14em] text-ui-fg-subtle",
+          className
+        )}
         {...props}
       >
         {children}
@@ -216,12 +225,12 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, ...props }, ref) => {
     return (
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         {label && <Label>{label}</Label>}
         <input
           ref={ref}
           className={clsx(
-            "flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+            "h-12 w-full rounded-[22px] border border-gray-200 bg-white px-4 text-sm text-ui-fg-base placeholder:text-ui-fg-muted transition duration-200 ease-in-out focus:border-ui-interactive focus:outline-none focus:ring-2 focus:ring-ui-interactive/10 disabled:cursor-not-allowed disabled:opacity-60",
             className
           )}
           {...props}
@@ -292,7 +301,7 @@ const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
       <tr
         ref={ref}
         className={clsx(
-          "border-b transition-colors hover:bg-gray-50",
+          "border-b border-gray-200 bg-white transition duration-150 hover:bg-[#f8fbff]",
           className
         )}
         {...props}

@@ -14,21 +14,15 @@ export default async function ProductPreview({
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
 }) {
-  // const pricedProduct = await listProducts({
-  //   regionId: region.id,
-  //   queryParams: { id: [product.id!] },
-  // }).then(({ response }) => response.products[0])
-
-  // if (!pricedProduct) {
-  //   return null
-  // }
-
   const { cheapestPrice } = getProductPrice({
     product,
   })
 
   return (
-    <LocalizedClientLink href={`/products/${product.handle}`} className="group">
+    <LocalizedClientLink
+      href={`/products/${product.handle}`}
+      className="group block overflow-hidden rounded-[28px] border border-ui-border bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+    >
       <div data-testid="product-wrapper">
         <Thumbnail
           thumbnail={product.thumbnail}
@@ -36,13 +30,23 @@ export default async function ProductPreview({
           size="full"
           isFeatured={isFeatured}
         />
-        <div className="flex txt-compact-medium mt-4 justify-between">
-          <Text className="text-ui-fg-subtle" data-testid="product-title">
+        <div className="flex flex-col gap-y-3 mt-5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs uppercase tracking-[0.24em] text-ui-fg-muted">
+              {product.collection?.title}
+            </span>
+            {cheapestPrice && (
+              <span className="text-base font-semibold text-ui-fg-base">
+                <PreviewPrice price={cheapestPrice} />
+              </span>
+            )}
+          </div>
+          <Text
+            className="text-lg font-semibold text-ui-fg-base line-clamp-2"
+            data-testid="product-title"
+          >
             {product.title}
           </Text>
-          <div className="flex items-center gap-x-2">
-            {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
-          </div>
         </div>
       </div>
     </LocalizedClientLink>

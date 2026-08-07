@@ -22,23 +22,39 @@ const StoreTemplate = ({
   const sort = sortBy || "created_at"
 
   return (
-    <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
-      data-testid="category-container"
-    >
-      <RefinementList sortBy={sort} />
-      <div className="w-full">
-        <div className="mb-8 text-2xl-semi">
-          <h1 data-testid="store-page-title">All products</h1>
+    <div className="content-container py-16" data-testid="category-container">
+      <div className="grid grid-cols-1 gap-8 small:grid-cols-[300px_1fr]">
+        <div className="hidden small:block">
+          <div className="sticky top-10 rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+            <RefinementList sortBy={sort} />
+          </div>
         </div>
-        <Suspense fallback={<SkeletonProductGrid />}>
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            countryCode={countryCode}
-            optionValueIds={optionValueIds}
-          />
-        </Suspense>
+
+        <div className="space-y-8">
+          <div className="rounded-[32px] border border-gray-200 bg-white p-10 shadow-sm">
+            <div className="flex flex-col gap-3">
+              <span className="text-xs uppercase tracking-[0.28em] text-ui-fg-subtle">
+                Catalog
+              </span>
+              <h1 className="text-5xl font-semibold text-ui-fg-base" data-testid="store-page-title">
+                Browse all products
+              </h1>
+              <p className="max-w-2xl text-base text-ui-fg-muted">
+                Discover the latest collection with filterable categories and smart sorting.
+              </p>
+            </div>
+          </div>
+          <div className="rounded-[32px] border border-gray-200 bg-white p-6 shadow-sm">
+            <Suspense fallback={<SkeletonProductGrid />}>
+              <PaginatedProducts
+                sortBy={sort}
+                page={pageNumber}
+                countryCode={countryCode}
+                optionValueIds={optionValueIds}
+              />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   )

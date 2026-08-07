@@ -40,65 +40,71 @@ export default function CategoryTemplate({
   getParents(category)
 
   return (
-    <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
-      data-testid="category-container"
-    >
-      <RefinementList
-        sortBy={sort}
-        data-testid="sort-by-container"
-        hideOptionsPicker
-      />
-      <div className="w-full">
-        <div className="flex flex-row mb-8 text-2xl-semi gap-4">
-          {parents &&
-            parents.map((parent) => (
-              <span key={parent.id} className="text-ui-fg-subtle">
-                <LocalizedClientLink
-                  className="mr-4 hover:text-black"
-                  href={`/categories/${parent.handle}`}
-                  data-testid="sort-by-link"
-                >
-                  {parent.name}
-                </LocalizedClientLink>
-                /
-              </span>
-            ))}
-          <h1 data-testid="category-page-title">{category.name}</h1>
-        </div>
-        {category.description && (
-          <div className="mb-8 text-base-regular">
-            <p>{category.description}</p>
-          </div>
-        )}
-        {category.category_children && (
-          <div className="mb-8 text-base-large">
-            <ul className="grid grid-cols-1 gap-2">
-              {category.category_children?.map((c) => (
-                <li key={c.id}>
-                  <InteractiveLink href={`/categories/${c.handle}`}>
-                    {c.name}
-                  </InteractiveLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <Suspense
-          fallback={
-            <SkeletonProductGrid
-              numberOfProducts={category.products?.length ?? 8}
+    <div className="content-container py-10" data-testid="category-container">
+      <div className="grid grid-cols-1 small:grid-cols-[280px_1fr] gap-6">
+        <div className="hidden small:block">
+          <div className="rounded-[32px] border border-gray-200 bg-[#f7f8fb] p-6 shadow-sm">
+            <RefinementList
+              sortBy={sort}
+              data-testid="sort-by-container"
+              hideOptionsPicker
             />
-          }
-        >
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            categoryId={category.id}
-            countryCode={countryCode}
-            optionValueIds={optionValueIds}
-          />
-        </Suspense>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="rounded-[32px] border border-gray-200 bg-white p-8 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 mb-6 text-2xl-semi">
+              {parents &&
+                parents.map((parent) => (
+                  <span key={parent.id} className="text-ui-fg-subtle">
+                    <LocalizedClientLink
+                      className="mr-2 hover:text-black"
+                      href={`/categories/${parent.handle}`}
+                      data-testid="sort-by-link"
+                    >
+                      {parent.name}
+                    </LocalizedClientLink>
+                    /
+                  </span>
+                ))}
+              <h1 data-testid="category-page-title">{category.name}</h1>
+            </div>
+            {category.description && (
+              <div className="mb-8 text-base-regular">
+                <p>{category.description}</p>
+              </div>
+            )}
+            {category.category_children && (
+              <div className="mb-8 text-base-large">
+                <ul className="grid grid-cols-1 gap-2">
+                  {category.category_children?.map((c) => (
+                    <li key={c.id}>
+                      <InteractiveLink href={`/categories/${c.handle}`}>
+                        {c.name}
+                      </InteractiveLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <Suspense
+              fallback={
+                <SkeletonProductGrid
+                  numberOfProducts={category.products?.length ?? 8}
+                />
+              }
+            >
+              <PaginatedProducts
+                sortBy={sort}
+                page={pageNumber}
+                categoryId={category.id}
+                countryCode={countryCode}
+                optionValueIds={optionValueIds}
+              />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   )
